@@ -1,0 +1,141 @@
+version: '3.9'
+
+services:
+  php:
+    restart: always
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    volumes:
+      - ./bitrix:/var/www/html
+      - ./php/php.ini:/usr/local/etc/php/conf.d/custom.ini
+      - php-logs:/var/log/php
+    networks:
+      - networking
+    environment:
+      - DB_HOST=mysql
+      - DB_NAME=bitrix_db
+      - DB_USER=root
+      - DB_PASSWORD=${DB_PASSWORD:?set in local environment}
+    depends_on:
+      - mysql
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./bitrix:/var/www/html
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - nginx-logs:/var/log/nginx
+    depends_on:
+      - php
+    networks:
+      - networking
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?set in local environment}
+      - MYSQL_DATABASE=bitrix_db
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - networking
+
+  redis:
+    image: redis:alpine
+    volumes:
+      - redis-data:/data
+    networks:
+      - networking
+
+  adminer:
+    image: adminer
+    ports:
+      - 8080:8080
+    depends_on:
+      - mysql
+    networks:
+      - networking
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus:/etc/prometheus/
+    ports:
+      - 9090:9090
+    networks:
+      - networking
+
+  grafana:
+    image: grafana/grafana:latest
+    depends_on:
+      - prometheus
+    ports:
+      - 3000:3000
+    volumes:
+      - ./grafana:/var/lib/grafana
+    networks:
+      - networking
+
+  cadvisor:
+    image: google/cadvisor:latest
+    ports:
+      - 8081:8080
+    volumes:
+      - /var/run:/var/run:rw
+      - /sys:/sys:ro
+      - /:/rootfs:ro
+    networks:
+      - networking
+
+  elasticsearch:
+    image: elasticsearch:7.17.0
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - networking
+    ports:
+      - 9200:9200
+
+  logstash:
+    image: logstash:7.17.0
+    environment:
+      - XPACK_MONITORING_ENABLED=false
+    volumes:
+      - ./logstash/pipeline:/usr/share/logstash/pipeline
+      - nginx-logs:/var/log/nginx
+      - php-logs:/var/log/php
+    
+    networks:
+      - networking
+    depends_on:
+      - elasticsearch
+
+  kibana:
+    image: kibana:7.17.0
+    ports:
+      - 5601:5601
+    environment:
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+      - SERVER_HOST=0.0.0.0
+    networks:
+      - networking
+    depends_on:
+      - elasticsearch
+
+networks:
+  networking:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  nginx-logs:
+  php-logs:
+  redis-data:
+  elasticsearch-data:
