@@ -1,4 +1,27 @@
-# SQL Server — учебные работы
+# Базы данных
+
+## PostgreSQL
+
+Использую PostgreSQL в дипломном проекте и Telegram-ботах. Здесь ссылки на реализации в самих проектах, без дублирования исходников.
+
+| Проект | Работа с данными |
+| --- | --- |
+| [ДоброДел](https://github.com/paulmotyavin/academic-projects/tree/main/dobrodel) | PostgreSQL, PostGIS, JSONB, индексы, SQLAlchemy и asyncpg. [DDL](https://github.com/paulmotyavin/academic-projects/blob/main/dobrodel/database/schema.sql), [синтетические данные](https://github.com/paulmotyavin/academic-projects/blob/main/dobrodel/database/seed.sql), [модели SQLAlchemy](https://github.com/paulmotyavin/academic-projects/blob/main/dobrodel/backend/app/db/models.py). |
+| [Youth 3.0](https://github.com/paulmotyavin/portfolio/blob/main/projects/youth-3-0.md) | Прикладные данные, асинхронный SQLAlchemy, миграции Alembic. |
+| [Wolrus Music Bot](https://github.com/paulmotyavin/portfolio/blob/main/projects/wolrus-music-bot.md) | Заявки, вопросы, рекомендации и состояния диалогов; SQLAlchemy, asyncpg, Alembic. |
+| [Autopark Bot](https://github.com/paulmotyavin/portfolio/blob/main/projects/autopark-bot.md) | Модели автопарка, аренды и начислений, миграции Alembic. |
+
+## SQLite
+
+В [боте учёта сборов и поездок](https://github.com/paulmotyavin/portfolio/blob/main/projects/trip-collection-bot.md) использую SQLite с асинхронным SQLAlchemy и Alembic для хранения взносов, участников и исходящей очереди. В локальной проверке 14 миграций применились к пустой базе.
+
+## Другие хранилища
+
+Redis используется для состояний диалогов в Youth 3.0 и Autopark Bot; Firebase Realtime Database — в [Квазаре](https://github.com/paulmotyavin/academic-projects/tree/main/quasar).
+
+## Microsoft SQL Server
+
+Помимо [AviaPlace](https://github.com/paulmotyavin/academic-projects/tree/main/avia-place), сохранились отдельные учебные SQL-скрипты.
 
 Практические работы 2023 года по основам проектирования баз данных. Скрипты содержат учебные схемы магазина и рыболовной системы, запросы JOIN, функции, процедуры, представления и транзакции.
 
@@ -17,7 +40,7 @@
 
 В копиях заменены личные данные, примеры логинов и паролей, некоторые даты, локальные пути и адреса. Оригиналы остаются у автора. Работоспособность всех упражнений требует отдельной проверки на учебной БД.
 
-## Проверка копии
+### Проверка скриптов SQL Server
 
 Оба файла схемы магазина сохранены как отдельные версии. В файле с суффиксом -copy есть дополнительные определения.
 
