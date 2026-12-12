@@ -4,7 +4,7 @@
 
 | Раздел | Содержание |
 | --- | --- |
-| [Базы данных](databases/README.md) | SQL Server: схемы, запросы, функции, процедуры и транзакции. |
+| [Базы данных](databases/README.md) | Учебные SQL-скрипты для SQL Server; PostgreSQL и SQLite в приложениях, Redis и Firebase — ссылки на проекты. |
 | [DevOps и мониторинг](devops/README.md) | Git, Docker, Compose, CI, Grafana, Prometheus и логирование. |
 | [Linux](linux/README.md) | SSH, файловая система, диски и пакетные менеджеры. |
 | [Компьютерные сети](networking/README.md) | Cisco Packet Tracer, VLAN, маршрутизация и DHCP. |
