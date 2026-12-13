@@ -1,6 +1,41 @@
-# DevOps и мониторинг
+# Docker, CI/CD и мониторинг
 
-Учебный практикум МДК 04.02. В оригинальном отчёте описаны 12 работ:
+Учебные практические работы по МДК 04.02: от Git и сборки образов до многоконтейнерных приложений, автоматизации проверок и мониторинга.
+
+## Docker и Docker Compose
+
+| Практика | Что делал | Исходники |
+| --- | --- | --- |
+| Python | Контейнеризация калькулятора, игры «Камень, ножницы, бумага» и простых программ. | [Калькулятор](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/calc-py/Dockerfile), [игра](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/rpsgame-py/Dockerfile), [все примеры](https://github.com/paulmotyavin/DockerPrakt3) |
+| Java и Dart | Сборка и запуск консольных приложений в контейнерах. | [Java](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/calc-java/Dockerfile), [Dart](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/dart-calc/Dockerfile) |
+| Nginx | Раздача статического сайта из образа nginx:alpine. | [Dockerfile](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/site/Dockerfile) |
+| Docker Compose | Два Java-приложения (веб-клиент и API) и PostgreSQL в одном окружении. | [Dockerfile клиента](https://github.com/paulmotyavin/DockerPrakt4/blob/HEAD/Praktika/Dockerfile), [Dockerfile API](https://github.com/paulmotyavin/DockerPrakt4/blob/HEAD/praktAPI/Dockerfile) |
+| Графические приложения | Запуск xeyes и Java-калькулятора в контейнерах с графическим интерфейсом. | [xeyes](original-examples/xeyes/Dockerfile), [Java-калькулятор](https://github.com/paulmotyavin/DockerPrakt5/blob/HEAD/Dockerfile1) |
+| Хранение данных | Практика с bind mounts и volumes. | Описание учебной работы |
+
+## Git и GitHub Actions
+
+| Работа | Что проверяет |
+| --- | --- |
+| [Python — DockerPrakt7](https://github.com/paulmotyavin/DockerPrakt7/blob/HEAD/.github/workflows/pipeline.yaml) | Pipeline с Python 3.10.6 и Flake8 при push и pull request в учебную ветку. |
+| [C# / AviaPlace — Docker7pipeline](https://github.com/paulmotyavin/Docker7pipeline/blob/HEAD/.github/workflows/pipeline.yaml) | Восстановление зависимостей .NET и проверка форматирования на Windows через dotnet-format. |
+
+В первых двух практиках работал с индексом Git, HEAD, коммитами, ветками, merge, fetch и pull.
+
+## Контейнеризация 1С-Битрикс
+
+Отдельная работа по развёртыванию CMS с PHP, Nginx, MySQL, Redis и Adminer. В состав стенда также входят Prometheus, cAdvisor, Grafana и стек логирования Elasticsearch, Logstash, Kibana.
+
+- [Docker Compose](original-examples/bitrix/docker-compose.yml) — конфигурация сервисов; пароли вынесены в переменные окружения.
+- [Prometheus](original-examples/bitrix/prometheus/prometheus.yml) — сбор метрик cAdvisor с интервалом 15 секунд.
+
+Compose рассчитан на полный учебный стенд: для запуска нужны каталоги CMS и конфигурации сервисов, которые сюда не входят.
+
+## Мониторинг
+
+В практических работах изучал дашборды Grafana, источники данных, метрики из БД, мониторинг API, оповещения в Telegram и Discord, состояния Pending/Firing/Normal/Resolved, InfluxDB, Telegraf и собственные метрики.
+
+## Перечень практических работ
 
 | № | Содержание |
 |---|---|
@@ -17,23 +52,8 @@
 | 11 | Оповещения Telegram и Discord, состояния Pending/Firing/Normal и Resolved |
 | 12 | InfluxDB, кастомные метрики и Telegraf |
 
-## Контейнеризация CMS
+## Применение в других проектах
 
-В отдельной работе описано развёртывание 1С-Битрикс с PHP, Nginx, MySQL, Redis и Adminer. Prometheus собирает метрики, cAdvisor предоставляет данные контейнеров, Grafana отображает их. Для логов предусмотрены Elasticsearch, Logstash и Kibana.
+Docker Compose и CI/CD также использую в [Youth 3.0](https://github.com/paulmotyavin/portfolio/blob/main/projects/youth-3-0.md), [Wolrus Music Bot](https://github.com/paulmotyavin/portfolio/blob/main/projects/wolrus-music-bot.md) и [боте учёта сборов](https://github.com/paulmotyavin/portfolio/blob/main/projects/trip-collection-bot.md).
 
-Оригинальные репозитории (не копировались и не менялись):
-- [bitrix-docker](https://github.com/paulmotyavin/bitrix-docker)
-- [DockerPrakt3](https://github.com/paulmotyavin/DockerPrakt3)
-- [DockerPrakt4](https://github.com/paulmotyavin/DockerPrakt4)
-- [DockerPrakt5](https://github.com/paulmotyavin/DockerPrakt5)
-- [Docker7pipeline](https://github.com/paulmotyavin/Docker7pipeline)
-
-Исторические результаты описаны в отчётах. Контейнеры здесь не запускались. Не использовать старые пароли, webhook и конфигурации в действующем окружении.
-
-## Исходные конфигурации
-
-- [Dockerfile xeyes](original-examples/xeyes/Dockerfile) — DockerPrakt5, исходный blob 30db5d1a.
-- [Compose](original-examples/bitrix/docker-compose.yml) — bitrix-docker, исходный blob 71b036cf. Два пароля заменены обязательными переменными окружения.
-- [Конфигурация Prometheus](original-examples/bitrix/prometheus/prometheus.yml) — bitrix-docker, исходный blob f0fce326. Задаёт опрос cAdvisor раз в 15 секунд.
-
-Compose ссылается на оригинальные каталоги CMS, PHP, Nginx, Grafana и Logstash. Эти компоненты целиком не переносились. Примеры не запускались.
+Учебные конфигурации сохранены в историческом виде. Для запуска нужно проверить доступность базовых образов, зависимости и собственные параметры окружения. Полный стенд мониторинга и старые pipeline повторно не запускались.
