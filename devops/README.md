@@ -9,9 +9,11 @@
 | Python | Контейнеризация калькулятора, игры «Камень, ножницы, бумага» и простых программ. | [Калькулятор](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/calc-py/Dockerfile), [игра](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/rpsgame-py/Dockerfile), [все примеры](https://github.com/paulmotyavin/DockerPrakt3) |
 | Java и Dart | Сборка и запуск консольных приложений в контейнерах. | [Java](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/calc-java/Dockerfile), [Dart](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/dart-calc/Dockerfile) |
 | Nginx | Раздача статического сайта из образа nginx:alpine. | [Dockerfile](https://github.com/paulmotyavin/DockerPrakt3/blob/HEAD/site/Dockerfile) |
-| Docker Compose | Два Java-приложения (веб-клиент и API) и PostgreSQL в одном окружении. | [Dockerfile клиента](https://github.com/paulmotyavin/DockerPrakt4/blob/HEAD/Praktika/Dockerfile), [Dockerfile API](https://github.com/paulmotyavin/DockerPrakt4/blob/HEAD/praktAPI/Dockerfile) |
+| Docker Compose | Два Java-приложения (веб-клиент и API) и PostgreSQL в одном окружении. | [Compose](original-examples/spring-postgres/docker-compose.yaml), [Dockerfile клиента](https://github.com/paulmotyavin/DockerPrakt4/blob/HEAD/Praktika/Dockerfile), [Dockerfile API](https://github.com/paulmotyavin/DockerPrakt4/blob/HEAD/praktAPI/Dockerfile) |
 | Графические приложения | Запуск xeyes и Java-калькулятора в контейнерах с графическим интерфейсом. | [xeyes](original-examples/xeyes/Dockerfile), [Java-калькулятор](https://github.com/paulmotyavin/DockerPrakt5/blob/HEAD/Dockerfile1) |
 | Хранение данных | Практика с bind mounts и volumes. | Описание учебной работы |
+
+В примере Compose из DockerPrakt4 параметры подключения вынесены в переменные окружения. Для запуска нужны оригинальные каталоги `Praktika` и `praktAPI` с собранными JAR; в этой коллекции показана только конфигурация. Исторический образ PostgreSQL не закреплён по версии.
 
 ## Git и GitHub Actions
 
