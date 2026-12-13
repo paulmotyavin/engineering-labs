@@ -1,0 +1,41 @@
+# Учебный пример DockerPrakt4; параметры подключения заменены.
+version: '3'
+
+services:
+  postgres:
+    restart: always
+    container_name: postgres
+    image: postgres
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:?Set POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      - POSTGRES_DB=praktAPI
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  api:
+    container_name: api
+    build:
+      context: ./praktAPI
+      dockerfile: Dockerfile
+    ports:
+      - "8088:8088"
+    depends_on:
+      - postgres
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/praktAPI
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:?Set POSTGRES_USER}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+  client:
+    container_name: client
+    build:
+      context: ./Praktika
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
