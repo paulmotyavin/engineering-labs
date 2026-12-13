@@ -5,11 +5,11 @@
 | Раздел | Содержание |
 | --- | --- |
 | [Базы данных](databases/README.md) | Учебные SQL-скрипты для SQL Server; PostgreSQL и SQLite в приложениях, Redis и Firebase — ссылки на проекты. |
-| [DevOps и мониторинг](devops/README.md) | Git, Docker, Compose, CI, Grafana, Prometheus и логирование. |
+| [DevOps и мониторинг](devops/README.md) | Dockerfile для Python, Java, Dart и Nginx, Docker Compose, GitHub Actions, Grafana, Prometheus, InfluxDB и логирование. |
 | [Linux](linux/README.md) | SSH, файловая система, диски и пакетные менеджеры. |
 | [Компьютерные сети](networking/README.md) | Cisco Packet Tracer, VLAN, маршрутизация и DHCP. |
 | [Системное программирование](embedded/README.md) | Arduino, последовательные интерфейсы, C++ и WPF-клиент. |
 | [Анализ данных](data-science-labs/README.md) | Семь Jupyter Notebook: обработка данных, классификация, регрессия и кластеризация. |
 | [Код будущего](python-course/README.md) | Python, сокеты, API и Django. |
 
-WPF-клиент Arduino был собран; SQL-скрипты прошли синтаксическую проверку с замечаниями к четырём файлам. Стенды, сетевые симуляции и ноутбуки повторно не запускались. Не все оригинальные файлы и датасеты сохранились в доступной подборке — подробности указаны в соответствующих разделах.
+В каждом разделе — исходники или описания практических работ, ссылки на связанные проекты и необходимые условия запуска.
