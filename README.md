@@ -1,15 +1,14 @@
-# Инженерные практикумы
+# DevOps, Linux, сети и базы данных
 
-Учебные работы 2022–2025 годов по базам данных, инфраструктуре, операционным системам, сетям, микроконтроллерам и анализу данных. В зависимости от того, что сохранилось, в разделах есть исходный код, конфигурации или выдержки из отчётов.
+Во время учёбы работал с Linux, компьютерными сетями, Docker, базами данных, мониторингом и микроконтроллерами. Здесь мои конфигурации, код и скриншоты из практических работ.
 
 | Раздел | Содержание |
 | --- | --- |
 | [Базы данных](databases/README.md) | Учебные SQL-скрипты для SQL Server; PostgreSQL и SQLite в приложениях, Redis и Firebase — ссылки на проекты. |
-| [DevOps и мониторинг](devops/README.md) | Dockerfile для Python, Java, Dart и Nginx, Docker Compose, GitHub Actions, Grafana, Prometheus, InfluxDB и логирование. |
-| [Linux](linux/README.md) | SSH, файловая система, диски и пакетные менеджеры. |
-| [Компьютерные сети](networking/README.md) | Cisco Packet Tracer, VLAN, маршрутизация и DHCP. |
+| [DevOps и мониторинг](devops/README.md) | Docker Compose, GitHub Actions, Grafana, Prometheus и cAdvisor. Конфигурации и результаты запуска. |
+| [Linux](linux/README.md) | SSH, файловая система, диски и пакетные менеджеры. Скриншоты терминала. |
+| [Компьютерные сети](networking/README.md) | Cisco Packet Tracer: VLAN, L3, статическая маршрутизация и DHCP. Схемы и проверки из отчёта. |
 | [Системное программирование](embedded/README.md) | Arduino, последовательные интерфейсы, C++ и WPF-клиент. |
 | [Анализ данных](data-science-labs/README.md) | Семь Jupyter Notebook: обработка данных, классификация, регрессия и кластеризация. |
-| [Код будущего](python-course/README.md) | Python, сокеты, API и Django. |
+| [Python и веб-разработка — «Код будущего»](python-course/README.md) | Python, HTTP, REST API, Django; сертификат учебного модуля. |
 
-В каждом разделе — исходники или описания практических работ, ссылки на связанные проекты и необходимые условия запуска.
